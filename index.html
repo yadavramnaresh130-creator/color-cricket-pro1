@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color Cricket Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: #0b1020;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+    h1 { margin: 10px; }
+    #game {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 500px;
+      margin: auto;
+      background: linear-gradient(#2bbcff, #35d17a);
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    #bat {
+      position: absolute;
+      bottom: 20px;
+      width: 90px;
+      height: 12px;
+      background: orange;
+      border-radius: 6px;
+      left: 150px;
+    }
+    #ball {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: red;
+      border-radius: 50%;
+      top: 0;
+      left: 190px;
+    }
+    button {
+      margin: 12px;
+      padding: 12px 30px;
+      font-size: 18px;
+      background: gold;
+      border: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🏏 Color Cricket Pro</h1>
+  <p>Score: <span id="score">0</span></p>
+
+  <div id="game">
+    <div id="ball"></div>
+    <div id="bat"></div>
+  </div>
+
+  <button onclick="hit()">HIT</button>
+
+  <script>
+    let bat = document.getElementById("bat");
+    let ball = document.getElementById("ball");
+    let score = 0;
+    let ballY = 0;
+    let speed = 3;
+
+    document.addEventListener("touchmove", e => {
+      let x = e.touches[0].clientX;
+      bat.style.left = (x - 45) + "px";
+    });
+
+    function hit() {
+      if (ballY > 430 && ballY < 460) {
+        score++;
+        document.getElementById("score").innerText = score;
+        ballY = 0;
+      }
+    }
+
+    function gameLoop() {
+      ballY += speed;
+      if (ballY > 500) ballY = 0;
+      ball.style.top = ballY + "px";
+      requestAnimationFrame(gameLoop);
+    }
+    gameLoop();
+  </script>
+</body>
+</html>
